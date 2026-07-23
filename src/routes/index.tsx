@@ -126,10 +126,9 @@ function Index() {
     return DAYS.map((_, i) => {
       let total = 0;
       INPUT_ROWS.forEach((r) => (total += values[r.key][i]));
-      total += germen[i];
       return total;
     });
-  }, [values, germen]);
+  }, [values]);
 
   const estoque = useMemo(() => {
     const arr: number[] = [];
@@ -518,7 +517,7 @@ function Index() {
               <strong>NT</strong> é o único produto que não gera germén.
             </li>
             <li>
-              <strong>Consumo Milho</strong> = soma de todos os produtos do dia + germén.
+              <strong>Consumo Milho</strong> = soma de todos os produtos do dia (o germén não é somado).
             </li>
             <li>
               <strong>Estoque</strong> = estoque do dia anterior − consumo milho do dia.
