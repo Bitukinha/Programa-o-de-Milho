@@ -244,44 +244,46 @@ function Index() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
-      <div className="mx-auto max-w-[1400px] space-y-6">
+    <div className="flex min-h-screen flex-col bg-background p-3 sm:p-4 md:p-8">
+      <div className="mx-auto w-full max-w-[1400px] flex-1 space-y-6">
           <header className="flex flex-col items-start gap-3 border-b border-primary/20 pb-4 md:flex-row md:items-center md:justify-between">
-          <img src={logo} alt="Nutrimilho" className="h-14 w-auto" />
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4">
+          <img src={logo} alt="Nutrimilho" className="h-12 w-auto sm:h-14" />
+          <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
             <div className="md:text-right">
-              <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
+              <h1 className="text-xl font-bold tracking-tight text-primary sm:text-2xl md:text-3xl">
                 Programação de Milho
               </h1>
               <p className="text-sm text-muted-foreground">
                 Germén = 30% do consumo total do dia. Apenas <strong>NT</strong> não gera germén.
               </p>
             </div>
-            <Button
-              onClick={() => {
-                if (!confirm("Tem certeza que deseja limpar toda a programação? Essa ação não pode ser desfeita.")) return;
-                const d = new Date();
-                d.setHours(0, 0, 0, 0);
-                setStartDate(d);
-                setEstoqueInicial(0);
-                const init = {} as Record<RowKey, number[]>;
-                INPUT_ROWS.forEach((r) => (init[r.key] = Array(8).fill(0)));
-                setValues(init);
-                setDayStatus(Array(8).fill("normal"));
-              }}
-              variant="outline"
-              className="gap-2"
-            >
-              <RotateCcw className="h-4 w-4" /> Limpar
-            </Button>
-            <Button onClick={exportPDF} className="gap-2">
-              <FileDown className="h-4 w-4" /> Exportar PDF
-            </Button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button
+                onClick={() => {
+                  if (!confirm("Tem certeza que deseja limpar toda a programação? Essa ação não pode ser desfeita.")) return;
+                  const d = new Date();
+                  d.setHours(0, 0, 0, 0);
+                  setStartDate(d);
+                  setEstoqueInicial(0);
+                  const init = {} as Record<RowKey, number[]>;
+                  INPUT_ROWS.forEach((r) => (init[r.key] = Array(8).fill(0)));
+                  setValues(init);
+                  setDayStatus(Array(8).fill("normal"));
+                }}
+                variant="outline"
+                className="w-full gap-2 sm:w-auto"
+              >
+                <RotateCcw className="h-4 w-4" /> Limpar
+              </Button>
+              <Button onClick={exportPDF} className="w-full gap-2 sm:w-auto">
+                <FileDown className="h-4 w-4" /> Exportar PDF
+              </Button>
+            </div>
           </div>
         </header>
 
         <Card className="p-4 md:p-6 space-y-4">
-          <div className="flex flex-wrap items-end gap-4">
+          <div className="flex flex-col flex-wrap items-stretch gap-4 sm:flex-row sm:items-end">
             <div className="space-y-1">
               <label className="text-xs font-medium text-muted-foreground">
                 Início da semana
@@ -307,7 +309,7 @@ function Index() {
                     const d = e.target.value ? new Date(e.target.value + "T00:00:00") : new Date();
                     setStartDate(d);
                   }}
-                  className="w-44"
+                  className="w-full sm:w-44"
                 />
                 <Button
                   type="button"
@@ -337,7 +339,7 @@ function Index() {
                   const num = Number(e.target.value.replace(/\./g, "").replace(",", ".")) || 0;
                   setEstoqueInicial(num);
                 }}
-                className="w-44"
+                className="w-full sm:w-44"
               />
             </div>
           </div>
@@ -527,6 +529,10 @@ function Index() {
           </ul>
         </Card>
       </div>
+
+      <footer className="mt-8 border-t border-primary/20 py-4 text-center text-xs text-muted-foreground">
+        © 2026 Nutrimilho - (Novaes Tech) | Todos os direitos reservados
+      </footer>
     </div>
   );
 }
