@@ -56,12 +56,13 @@ const DAY_NAMES = [
 ];
 const DAYS = Array.from({ length: 8 });
 
-type DayStatus = "normal" | "reprocesso" | "manutencao" | "normal_reprocesso";
+type DayStatus = "normal" | "reprocesso" | "manutencao" | "normal_reprocesso" | "parado";
 const STATUS_OPTIONS: { value: DayStatus; label: string; bg: string; text: string; pdf: [number, number, number] }[] = [
   { value: "normal", label: "Produção Normal", bg: "bg-[#0a6b35] hover:bg-[#0a6b35]", text: "text-white", pdf: [10, 107, 53] },
   { value: "reprocesso", label: "Reprocesso", bg: "bg-[#b8860b] hover:bg-[#b8860b]", text: "text-white", pdf: [184, 134, 11] },
   { value: "manutencao", label: "Manutenção", bg: "bg-[#991b1b] hover:bg-[#991b1b]", text: "text-white", pdf: [153, 27, 27] },
   { value: "normal_reprocesso", label: "Produção e Reprocesso", bg: "bg-gray-500 hover:bg-gray-500", text: "text-white", pdf: [107, 114, 128] },
+  { value: "parado", label: "Parado", bg: "bg-[#dc2626] hover:bg-[#dc2626]", text: "text-white", pdf: [220, 38, 38] },
 ];
 const getStatus = (v: DayStatus) => STATUS_OPTIONS.find((s) => s.value === v)!;
 
